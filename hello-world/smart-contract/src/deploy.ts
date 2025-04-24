@@ -1,14 +1,14 @@
 /* eslint-disable no-console */
-import { Account, Args, Mas, Web3Provider } from '@massalabs/massa-web3';
-import { getScByteCode } from './utils';
+import { Args, Mas } from '@massalabs/massa-web3';
+import { getScByteCode, getAccountProvider } from './utils';
 
-async function deploy() {
-  const account = await Account.fromEnv('WALLET_PRIVATE_KEY');
-  const provider = Web3Provider.buildnet(account);
+async function deployContract() {
+  const provider = await getAccountProvider();
 
   console.log('Deploying contract...');
 
   const byteCode = getScByteCode('build', 'main.wasm');
+
   const constructorArgs = new Args().addString('Massa');
 
   const contract = await provider.deploySC({
@@ -18,14 +18,17 @@ async function deploy() {
   });
 
   console.log('Contract deployed at:', contract.address);
+  console.log(
+    `You might want to add the line: \nCONTRACT_ADDRESS="${contract.address}"\n to your .env file`,
+  );
 
   const events = await provider.getEvents({
     smartContractAddress: contract.address,
   });
 
   for (const event of events) {
-    console.log('Event: ', event.data);
+    console.log('Event message:', event.data);
   }
 }
 
-deploy();
+await deployContract();

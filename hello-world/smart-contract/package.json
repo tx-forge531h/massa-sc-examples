@@ -8,10 +8,11 @@
         "build": "massa-as-compile",
         "clean": "rimraf build",
         "deploy": "npm run build && tsx src/deploy.ts",
+        "call": "tsx src/call.ts",
         "prettier": "prettier '**/src/**/*.ts' --check && as-prettier --check assembly",
         "prettier:fix": "prettier '**/src/**/*.ts' --write && as-prettier --write assembly",
-        "lint": "eslint .",
-        "lint:fix": "eslint . --fix",
+        "lint": "eslint assembly",
+        "lint:fix": "eslint assembly --fix",
         "fmt:check": "npm run prettier && npm run lint",
         "fmt": "npm run prettier:fix && npm run lint:fix"
     },
@@ -23,10 +24,10 @@
         "@assemblyscript/loader": "^0.27.29",
         "@massalabs/as-types": "^2.0.0",
         "@massalabs/eslint-config": "^0.0.11",
-        "@massalabs/massa-as-sdk": "^2.5.4",
+        "@massalabs/massa-as-sdk": "^3.0.1-dev",
         "@massalabs/massa-sc-compiler": "^0.2.1-dev",
-        "@massalabs/massa-sc-deployer": "^1.3.0",
-        "@massalabs/massa-web3": "^5.0.0-next",
+        "@massalabs/massa-sc-deployer": "^2.2.0",
+        "@massalabs/massa-web3": "^5.2.0",
         "@massalabs/prettier-config-as": "^0.0.2",
         "@types/node": "^18.11.10",
         "assemblyscript": "^0.27.29",
@@ -40,7 +41,8 @@
     "overrides": {
         "visitor-as": {
             "assemblyscript": "$assemblyscript"
-        }
+        },
+        "esbuild": "0.19.12"
     },
     "type": "module",
     "prettier": "@massalabs/prettier-config-as",

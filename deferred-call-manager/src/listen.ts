@@ -1,15 +1,9 @@
-import {
-  Account,
-  EventPoller,
-  SCEvent,
-  Web3Provider,
-} from '@massalabs/massa-web3';
+import { EventPoller, SCEvent } from '@massalabs/massa-web3';
 import { scheduler } from 'timers/promises';
-import { CONTRACT_ADDR } from './utils';
+import { getAccountProvider, getContractAddress } from './utils';
 
-const account = await Account.fromEnv();
-const rpcUrl = 'https://labnet.massa.net/api/v2:33035';
-const provider = Web3Provider.fromRPCUrl(rpcUrl, account);
+const provider = await getAccountProvider();
+const contractAddress = await getContractAddress();
 
 let stop = false;
 
@@ -29,7 +23,7 @@ const onError = (error: Error) => {
 const { stopPolling } = EventPoller.start(
   provider,
   {
-    smartContractAddress: CONTRACT_ADDR,
+    smartContractAddress: contractAddress,
   },
   onData,
   onError,
